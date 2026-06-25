@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Manager</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        input {
+            padding: 8px;
+            margin: 5px;
+        }
+        button {
+            padding: 8px 15px;
+            background-color: blue;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid black;
+            padding: 10px;
+            text-align: center;
+        }
+        th {
+            background-color: lightgray;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Employee Manager</h2>
+
+<input type="text" id="name" placeholder="Employee Name">
+<input type="text" id="position" placeholder="Position">
+<button onclick="addEmployee()">Add Employee</button>
+
+<table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Position</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody id="employeeTable"></tbody>
+</table>
+
+<script>
+function addEmployee() {
+    let name = document.getElementById("name").value;
+    let position = document.getElementById("position").value;
+
+    if (name === "" || position === "") {
+        alert("Please fill all fields");
+        return;
+    }
+
+    let table = document.getElementById("employeeTable");
+
+    let row = table.insertRow();
+    row.insertCell(0).innerHTML = name;
+    row.insertCell(1).innerHTML = position;
+    row.insertCell(2).innerHTML =
+        '<button onclick="deleteEmployee(this)">Delete</button>';
+
+    document.getElementById("name").value = "";
+    document.getElementById("position").value = "";
+}
+
+function deleteEmployee(btn) {
+    btn.parentNode.parentNode.remove();
+}
+</script>
+
+</body>
+</html>
